@@ -21,9 +21,21 @@ zahyou は、その推測をやめるためのプログラムです。
 | 出力 | 撮影時の向きの画像 + 北を上にした画像 + 赤経赤緯それぞれのずれ |
 | 対応画角 | 4′ 〜 2000′（インデックスファイルを足せば 2′ まで） |
 | 解析時間 | オフライン <strong>0.1 〜 0.4 秒</strong>（0.5 〜 4 メガ画素の実写）、24 メガ画素で約 1.1 秒（Core Ultra 7 265K で実測） |
-| 大きさ | `zahyou.exe` 1 個・約 13 MB。WSL も Python も要りません |
+| 大きさ | `zahyou.exe` 1 個・約 14 MB。WSL も Python も要りません |
 | 動作環境 | Windows 11（x64）が動く、RAM 8 GB 以上（推奨 16 GB）のノート PC を想定 |
 | ライセンス | MIT |
+
+## v13 で変わったこと
+
+画面を英語に切り替えられるようになりました（English UI）。解析のしくみと答えは v12 と同じです。
+
+- 下のバーの「☽ 暗く」の左に、言語のプルダウン（日本語 / English）を足しました。選ぶとその場で、タブ・ボタン・説明・ログ・エラーの文・図の中の文字が変わり、次に開いたときも同じ言語で開きます。既定は日本語です
+- 起動の引数 `--lang en`（または `--lang ja`）で、設定を変えずにその回だけ言語を決めることもできます
+- 英語版のマニュアル `zahyou-manual-v4-en.pdf`（Installation and User Guide v4。デスクトップ版だけ）を Releases に付けました
+- 解析の結果・覚えた座標・設定の値は、言語によって変わりません。ノートブック版は日本語のままです
+
+> <strong>v6〜v12 を使っている方へ:</strong> ［使い方］タブの「更新を確認」→「更新する」で v13 に入れ替わります。
+> 設定・覚えた座標・インデックスファイル・クロスマッチ表はそのまま使えます。詳しくは [更新とアンインストール](更新とアンインストール) をご覧ください。
 
 ## v12 で変わったこと
 
@@ -35,9 +47,6 @@ zahyou は、その推測をやめるためのプログラムです。
 - IAU が承認した星の固有名（`Sirius`・`Vega` など 675 個）で目標を指定できるようにしました。表記の揺れ（大文字と小文字・全角・ダイアクリティカルマークなど）はそろえます。カタカナでは引けません
 - CDS（ストラスブール）の VizieR に届かないときは、Harvard のミラーに切り替えます
 - クロスマッチ表は任意で、入れなくても今までどおり解析できます。表のライセンスは CC BY-NC 3.0 IGO（非営利）です（[ライセンスと出典](ライセンスと出典)）
-
-> <strong>v6〜v11 を使っている方へ:</strong> ［使い方］タブの「更新を確認」→「更新する」で v12 に入れ替わります。
-> 設定・覚えた座標・インデックスファイルはそのまま使えます。詳しくは [更新とアンインストール](更新とアンインストール) をご覧ください。
 
 ## v11 で変わったこと
 
@@ -86,7 +95,7 @@ v6 までは、Windows の中の Linux（WSL）に astrometry.net のプログ�
 |---|---|---|
 | オフライン解析 | WSL の astrometry.net に頼む | <strong>zahyou の中の自前のエンジン</strong> |
 | 要るもの | exe ＋ WSL・astrometry.net・設定ファイル・インデックスファイル | <strong>exe とインデックスファイルだけ</strong> |
-| exe の大きさ | 約 102 MB | <strong>約 13 MB</strong> |
+| exe の大きさ | 約 102 MB | <strong>約 14 MB</strong> |
 | 起動（ウィンドウが出るまで） | 約 4 秒 | <strong>1 秒未満</strong> |
 | 書いた言語 | Python | Rust |
 
@@ -126,7 +135,7 @@ v6 までは、Windows の中の Linux（WSL）に astrometry.net のプログ�
 ## 入手先
 
 - <strong>[Releases（最新版）](https://github.com/Akashi3060/zahyou/releases/latest)</strong> — `zahyou.exe` をダウンロードして、ダブルクリックするだけで動きます。
-  ノートブック版（`zahyou_v12.ipynb` と `zahyou_engine.py`）、導入・運用マニュアル v4（`zahyou-manual-v4.pdf`）、`LICENSE.txt`、`THIRD-PARTY-NOTICES.md`、`SHA256SUMS.txt`、クロスマッチ表（`gaia-dr4-g16.zgaia`、任意）も付けています
+  ノートブック版（`zahyou_v13.ipynb` と `zahyou_engine.py`）、導入・運用マニュアル v4（`zahyou-manual-v4.pdf`）と英語版（`zahyou-manual-v4-en.pdf`）、`LICENSE.txt`、`THIRD-PARTY-NOTICES.md`、`SHA256SUMS.txt`も付けています。クロスマッチ表（`gaia-dr4-g16.zgaia`、任意）は v12 の Release に置いています
 - <strong>[配布ページ](https://cloud.akashi-kosaku.uk/s/M2sNsnA2K4oJ4Co)</strong> — `zahyou.exe`・ノートブック版・マニュアルと、ノートブック版向けのインデックスファイルの zip を置いています
 - <strong>[ソース（GitHub）](https://github.com/Akashi3060/zahyou)</strong>
 
